@@ -1,0 +1,1477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Student ToolKit: SGPA, Attendance and Electronics Calculators</title>
+<meta name="description" content="Free tools for diploma and engineering students: SGPA, CGPA and attendance calculators, resistor colour code, Ohm's law, 555 timer, number converter, truth table maker and more.">
+<meta property="og:title" content="Student ToolKit">
+<meta property="og:description" content="Free study and electronics calculators for diploma students.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#ffc42e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23ffc42e'/%3E%3Cpath d='M4 32h12M48 32h12' stroke='%231c232b' stroke-width='4'/%3E%3Crect x='14' y='22' width='36' height='20' rx='6' fill='%23f3dfb8' stroke='%231c232b' stroke-width='3'/%3E%3Cpath d='M23 23v18' stroke='%238b4513' stroke-width='4'/%3E%3Cpath d='M31 23v18' stroke='%23111' stroke-width='4'/%3E%3Cpath d='M39 23v18' stroke='%23d32f2f' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+
+<!-- ================================================================
+     YAHAN APNI DETAILS BHARO  (sirf " " ke andar likhna)
+     Jo khali chhodoge, woh section website par nahi dikhega.
+================================================================= -->
+<script>
+var CONFIG = {
+  siteName:   "Student ToolKit",  // website ka naam
+  ownerName:  "",                 // aapka naam
+  email:      "",                 // contact email
+  whatsapp:   "",                 // country code ke saath, bina + ke, jaise "91XXXXXXXXXX"
+  upiId:      "",                 // aapki UPI ID (dhyan se likhna, paise isi par aayenge)
+  upiQrImage: "",                 // optional: aapke UPI QR ki image ka link ya file name
+
+  // Apne KHUD ke banaye notes bechne ke liye. Shuru ka // hata kar apni detail likho.
+  notes: [
+    // { title: "Digital Electronics notes", desc: "Unit 1 to 3, PDF", price: "₹49", link: "" },
+  ],
+
+  // Affiliate links (Amazon / Flipkart jaise affiliate program se milte hain)
+  affiliates: [
+    // { title: "Digital multimeter", desc: "For lab practicals", url: "https://aapka-affiliate-link" },
+  ]
+};
+</script>
+
+<!-- ================================================================
+     ADSENSE: Google approval ke liye jo <script> code dega,
+     use is comment ke NEECHE paste karo.
+     Approval ke baad AdSense jo "ads.txt" ki line de, use ads.txt
+     naam ki file mein rakh kar index.html ke saath upload karo.
+================================================================= -->
+
+
+<script>
+  // Theme pehle hi lag jaye, taaki screen flash na ho
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem('stk_theme'); } catch (e) {}
+    if (!t) t = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', t);
+  })();
+</script>
+
+<style>
+:root{
+  --bg:#edf0f3; --panel:#ffffff; --ink:#1c232b; --muted:#56616d; --line:#d2d9e1;
+  --yellow:#ffc42e; --dial:#222a33; --lcd:#cbd8b6; --lcd-ink:#1c2912; --lcd-dim:#45553a;
+  --lcd-err:#8a1c14; --red:#b3261e; --link:#0a58a8;
+  --sans:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,'Roboto Mono',Consolas,monospace;
+}
+:root[data-theme="dark"]{
+  --bg:#11151a; --panel:#1a2027; --ink:#e8ecf0; --muted:#9ba7b3; --line:#303a46;
+  --dial:#080a0d; --lcd:#26331d; --lcd-ink:#d3ecac; --lcd-dim:#a3bc83;
+  --lcd-err:#ffb4ac; --red:#ff8379; --link:#8cc4ff;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.55;font-size:16px}
+a{color:var(--link)}
+.wrap{max-width:920px;margin:0 auto;padding:0 16px}
+
+header{background:var(--yellow);color:#1c232b}
+header .wrap{display:flex;align-items:center;gap:8px;min-height:58px}
+.brand{display:flex;align-items:center;gap:8px;margin-right:auto;min-width:0;text-decoration:none;color:inherit;font-weight:700;font-size:1.05rem;line-height:1.2}
+.brand svg{flex:none}
+.hbtn{font:600 .88rem var(--sans);background:transparent;color:#1c232b;border:1.5px solid #1c232b;border-radius:6px;padding:6px 10px;min-height:36px;cursor:pointer}
+
+h1{font-size:1.6rem;line-height:1.25;margin:18px 0 6px;letter-spacing:-.01em}
+h2{font-size:1.12rem;margin:26px 0 10px}
+h3{font-size:1rem;margin:22px 0 6px}
+p{max-width:66ch}
+.lead{margin:0 0 14px;color:var(--muted)}
+
+input,select,textarea{font:500 16px var(--sans);color:var(--ink);background:var(--panel);border:1.5px solid var(--line);border-radius:6px;padding:10px 11px;width:100%;min-width:0}
+textarea{min-height:170px;resize:vertical}
+input[type=checkbox]{width:22px;height:22px;padding:0;flex:none;accent-color:#d99a00}
+:focus-visible{outline:3px solid #2f80ed;outline-offset:2px}
+label{display:block;font-weight:600;font-size:.92rem}
+label input,label select{margin-top:5px}
+
+.btn{font:600 1rem var(--sans);display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:9px 16px;background:var(--yellow);color:#1c232b;border:1.5px solid #1c232b;border-radius:6px;cursor:pointer;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn[aria-pressed="true"]{background:var(--yellow);color:#1c232b;border-color:#1c232b}
+.x{font:600 1rem var(--sans);background:transparent;border:0;color:var(--red);cursor:pointer;min-width:40px;min-height:40px;flex:none;padding:0}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:12px 0 4px}
+.chip{font:600 .9rem var(--sans);white-space:nowrap;padding:7px 14px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--dial);color:var(--yellow);border-color:var(--dial)}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.card{display:flex;flex-direction:column;gap:9px;padding:12px;background:var(--panel);border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--ink)}
+.card:hover{border-color:var(--ink)}
+.card b{display:block;line-height:1.3}
+.card small{display:block;color:var(--muted);font-size:.82rem;line-height:1.4;margin-top:3px}
+.sym{align-self:flex-start;display:inline-flex;align-items:center;justify-content:center;min-width:46px;height:34px;padding:0 8px;background:var(--dial);color:var(--yellow);border-radius:5px;font:600 .95rem var(--mono)}
+
+.back{display:inline-block;margin-top:14px;padding:6px 0;font-weight:600;text-decoration:none}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;align-items:end}
+.fields.wide{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.pair{display:flex;gap:6px;margin-top:5px}
+.pair input,.pair select{margin-top:0}
+.pair input{flex:1}
+.pair select{width:auto;flex:none}
+.pair .btn{flex:none}
+.row{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr) 34px;gap:6px;margin-bottom:8px;align-items:center}
+.row input{padding:9px 8px}
+.row .x{min-width:34px}
+.rowhead{font-size:.8rem;font-weight:600;color:var(--muted);margin-bottom:4px;align-items:end;line-height:1.3}
+
+.lcd{margin-top:12px;background:var(--lcd);color:var(--lcd-ink);border:6px solid var(--dial);border-radius:10px;padding:13px 14px;font:500 .95rem/1.6 var(--mono);box-shadow:inset 0 2px 8px rgba(0,0,0,.18);overflow-wrap:anywhere}
+.lcd .big{font-size:1.9rem;font-weight:600;line-height:1.3}
+.lcd .timer{font-size:3.6rem;text-align:center;line-height:1.15}
+.lcd .hint{color:var(--lcd-dim)}
+.lcd .err{color:var(--lcd-err);font-weight:600}
+.lcd table{width:100%;border-collapse:collapse}
+.lcd th{text-align:left;vertical-align:top;font-weight:500;color:var(--lcd-dim);padding:3px 10px 3px 0;width:38%}
+.lcd td{vertical-align:top;padding:3px 0;font-weight:600}
+
+.scroll{overflow-x:auto}
+.tt{width:100%;border-collapse:collapse;margin-top:12px;font-family:var(--mono);background:var(--panel)}
+.tt th,.tt td{border:1px solid var(--line);padding:5px 6px;text-align:center}
+.tt th{background:var(--dial);color:var(--yellow)}
+.tt tr.on td{background:var(--yellow);color:#1c232b;font-weight:600}
+
+.list{list-style:none;margin:12px 0 0;padding:0}
+.list li{display:flex;align-items:center;gap:10px;padding:8px 8px 8px 12px;margin-bottom:6px;background:var(--panel);border:1px solid var(--line);border-radius:8px}
+.list .grow{flex:1;min-width:0;overflow-wrap:anywhere}
+.list .done{text-decoration:line-through;color:var(--muted)}
+.list small{display:block;color:var(--muted)}
+
+.draw{display:block;width:100%;max-width:340px;height:auto;margin:6px auto 14px}
+.led{display:inline-block;width:20px;height:20px;border-radius:50%;margin-right:10px;vertical-align:-2px;background:#66745a;border:2px solid var(--lcd-ink)}
+.led.on{background:#ff3b2f;box-shadow:0 0 10px 3px rgba(255,59,47,.65)}
+
+details{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin-bottom:8px}
+summary{font-weight:600;cursor:pointer}
+details p{margin:8px 0 0}
+
+.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.item{display:flex;flex-direction:column;gap:6px;padding:14px;background:var(--panel);border:1px solid var(--line);border-radius:10px}
+.item .price{font:600 1.15rem var(--mono)}
+.item .btn{margin-top:auto}
+
+.ad-slot{margin:18px 0;text-align:center;overflow:hidden}
+.ad-slot:empty{display:none}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);width:max-content;max-width:90vw;background:var(--dial);color:#fff;padding:10px 16px;border-radius:8px;font-weight:500;z-index:10}
+footer{margin-top:36px;border-top:1px solid var(--line);padding:18px 0 34px;color:var(--muted);font-size:.9rem}
+footer nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:10px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#home">
+      <svg width="40" height="20" viewBox="0 0 40 20" aria-hidden="true">
+        <path d="M0 10H8M32 10H40" stroke="#1c232b" stroke-width="2.5"/>
+        <rect x="7" y="3" width="26" height="14" rx="4" fill="#fff3d6" stroke="#1c232b" stroke-width="1.5"/>
+        <path d="M13 4v12" stroke="#8b4a1c" stroke-width="3"/><path d="M19 4v12" stroke="#111" stroke-width="3"/><path d="M25 4v12" stroke="#d32f2f" stroke-width="3"/>
+      </svg>
+      <span class="site-name">Student ToolKit</span>
+    </a>
+    <button class="hbtn" id="theme-btn" type="button">Dark</button>
+    <button class="hbtn" id="share-btn" type="button">Share</button>
+  </div>
+</header>
+
+<main class="wrap">
+<noscript><p>Please turn on JavaScript to use these tools.</p></noscript>
+<div class="ad-slot"><!-- AD 1 (upar): AdSense ad unit code yahan --></div>
+
+<!-- ======================= HOME ======================= -->
+<section class="view" id="v-home">
+  <h1>Calculators for exams, labs and college work</h1>
+  <p class="lead"><span id="tool-count">19</span> free tools with no sign-up. What you type stays on your device.</p>
+  <input type="search" id="search" placeholder="Search: attendance, resistor, 555" aria-label="Search tools">
+  <div class="chips" id="chips" role="group" aria-label="Filter tools by type"></div>
+  <div id="tool-list"></div>
+  <p id="no-match" hidden></p>
+
+  <div class="ad-slot"><!-- AD 2 (beech mein): AdSense ad unit code yahan --></div>
+
+  <div id="notes-box" hidden>
+    <h2>Study notes</h2>
+    <div class="items" id="notes-list"></div>
+  </div>
+
+  <div id="aff-box" hidden>
+    <h2>Useful for students</h2>
+    <div class="items" id="aff-list"></div>
+    <p class="lead"><small>These are affiliate links. We may earn a commission if you buy, at no extra cost to you.</small></p>
+  </div>
+
+  <div id="upi-box" hidden>
+    <h2>Support this site</h2>
+    <div class="box">
+      <p style="margin-top:0">If these tools helped you, you can send a small amount by UPI. It is completely optional.</p>
+      <div class="actions" id="upi-amounts"></div>
+      <p>UPI ID: <b id="upi-id"></b></p>
+      <button class="btn ghost" type="button" id="upi-copy">Copy UPI ID</button>
+      <img id="upi-qr" alt="UPI QR code" hidden style="display:block;width:100%;max-width:220px;margin-top:12px">
+      <p class="lead" style="margin:10px 0 0"><small>The amount buttons open a UPI app on your phone. If the payment does not go through, copy the ID and pay from inside your UPI app.</small></p>
+    </div>
+  </div>
+
+  <h2>Common questions</h2>
+  <details><summary>Are these tools free?</summary><p>Yes. Every tool is free and works without an account.</p></details>
+  <details><summary>Is my data uploaded anywhere?</summary><p>No. Calculations run inside your browser. Your task list and exam dates are saved only on your own device.</p></details>
+  <details><summary>How is SGPA calculated?</summary><p>Add up credits × grade points for all subjects, then divide by the total credits.</p></details>
+  <details><summary>Can I use this on a phone?</summary><p>Yes. The pages are made for small screens first.</p></details>
+</section>
+
+<!-- ======================= STUDY TOOLS ======================= -->
+<section class="view" id="v-sgpa" hidden>
+  <a class="back" href="#home">‹ All tools</a>
+  <h1>SGPA calculator</h1>
+  <p class="lead">Enter the credits and grade points (0 to 10) for each subject.</p>
+  <div class="box">
+    <div class="row rowhead"><span>Subject (optional)</span><span>Credits</span><span>Grade points</span><span></span></div>
+    <div id="sgpa-rows"></div>
+    <div class="actions"><button type="button" class="btn ghost" id="sgpa-add">Add subject</button></div>
+  </div>
+  <div class="lcd" id="sgpa-out" aria-live="polite"></div>
+  <h3>How it works</h3>
+  <p>Multiply the credits of each subject by its grade points, add the results, and divide by the total credits. Grade scales differ between colleges, so use the values from your own marksheet or syllabus.</p>
+</section>
+
+<section class="view" id="v-cgpa" hidden>
+  <a class="back" href="#home">‹ All tools</a>
+  <h1>CGPA calculator</h1>
+  <p class="lead">Enter the SGPA of each semester. Add credits for an accurate result.</p>
+  <div class="box">
+    <div class="row rowhead"><span>Semester</span><span>SGPA</span><span>Credits</span><span></span></div>
+    <div id="cgpa-rows"></div>
+    <div class="actions"><button type="button" class="btn ghost" id="cgpa-add">Add semester</button></div>
+  </div>
+  <div class="lcd" id="cgpa-out" aria-live="polite"></div>
+  <h3>How it works</h3>
+  <p>CGPA is the credit-weighted average of your semester SGPAs. If every credits box is empty, this tool takes a simple average, which is close only when all semesters carry similar credits.</p>
+</section>
+
+<section class="view" id="v-percent" hidden>
+  <a class="back" href="#home">‹ All tools</a>
+  <h1>Percentage calculator</h1>
+  <p class="lead">Turn marks into a percentage and see what a target needs.</p>
+  <div class="box"><div class="fields">
+    <label>Marks obtained<input type="number" inputmode="decimal" id="pc-got"></label>
+    <label>Total marks<input type="number" inputmode="decimal" id="pc-max"></label>
+    <label>Target % (optional)<input type="number" inputmode="decimal" id="pc-target"></label>
+  </div></div>
+  <div class="lcd" id="pc-out" aria-live="polite"></div>
+  <h3>How it works</h3>
+  <p>Percentage is marks obtained ÷ total marks × 100. Colleges use their own rules to convert CGPA into percentage, so check your college's formula for that.</p>
+</section>
+
+<section class="view" id="v-attend" hidden>
+  <a class="back" href="#home">‹ All tools</a>
+  <h1>Attendance calculator</h1>
+  <p class="lead">Find how many classes you can miss, or how many you must attend.</p>
+  <div class="box"><div class="fields">
+    <label>Classes attended<input type="number" inputmode="numeric" id="at-got"></label>
+    <label>Classes held<input type="number" inputmode="numeric" id="at-all"></label>
+    <label>Required attendance %<input type="number" inputmode="decimal" id="at-need" value="75"></label>
+  </div></div>
+  <div class="lcd" id="at-out" aria-live="polite"></div>
+  <h3>How it works</h3>
+  <p>Attendance is classes attended ÷ classes held. When you are below the limit, each new class counts in both numbers, so you may need many in a row to recover. Leave rules differ, so confirm with your department.</p>
+</section>
+
+<section class="view" id="v-exam" hidden>
+  <a class="back" href="#home">‹ All tools</a>
+  <h1>Exam countdown</h1>
+  <p class="lead">Add each paper with its date.</p>
+  <div class="box">
+    <div class="fields">
+      <label>Subject or exam<input type="text" id="ex-name" maxlength="60" placeholder="e.g. Digital Electronics"></label>
+      <label>Exam date<input type="date" id="ex-date"></label>
+    </div>
+    <div class="actions"><button type="button" class="btn" id="ex-add">Add exam</button></div>
+  </div>
+  <div class="lcd" id="ex-out" aria-live="polite"></div>
+  <ul class="list" id="ex-list"></ul>
+  <h3>How it works</h3>
+  <p>The list is saved in this browser, so open the site on the same phone to see it again. The nearest exam shows on the screen above the list.</p>
+</section>
+
+<section class="view" id="v-pomodoro" hidden>
+  <a class="back" href="#home">‹ All tools</a>
+  <h1>Study timer</h1>
+  <p class="lead">Focus for a set time, then take a short break.</p>
+  <div class="chips" id="pm-modes" role="group" aria-label="Session type">
+    <button type="button" class="chip" data-min="25" data-mode="Focus" aria-pressed="true">Focus</button>
+    <button type="button" class="chip" data-min="5" data-mode="Short break" aria-pressed="false">Short break</button>
+    <button type="button" class="chip" data-min="15" data-mode="Long break" aria-pressed="false">Long break</button>
+  </div>
+  <div class="lcd"><div class="big timer" id="pm-time">25:00</div><div id="pm-msg" style="text-align:center">Press Start to begin.</div></div>
+  <div class="box" style="margin-top:12px">
+    <label>Minutes<input type="number" inputmode="numeric" id="pm-min" min="1" max="180" value="25"></label>
+    <div class="actions"><button type="button" class="btn" id="pm-start">Start</button><button type="button" class="btn ghost" id="pm-reset">Reset</button></div>
+  </div>
+  <h3>How it works</h3>
+  <p>Work on one task for 25 minutes, then rest for 5. After four rounds take a longer break. Keep this page open so the end sound can play.</p>
+</section>
+
+<section class="view" id="v-todo" hidden>
+  <a class="back" href="#home">‹ All tools</a>
+  <h1>To-do list</h1>
+  <p class="lead">Keep track of assignments, journals and practicals.</p>
+  <div class="box"><div class="pair" style="margin-top:0">
+    <input type="text" id="td-text" maxlength="200" placeholder="New task" aria-label="New task">
+    <button type="button" class="btn" id="td-add">Add</button>
+  </div></div>
+  <ul class="list" id="td-list"></ul>
+  <p class="lead" id="td-count" style="margin-top:8px"></p>
+  <button type="button" class="btn ghost" id="td-clear">Remove finished tasks</button>
+  <h3>How it works</h3>
+  <p>Tasks are saved only in this browser. Clearing your browser data removes them.</p>
+</section>
+
+<section class="view" id="v-age" hidden>
+  <a class="back" href="#home">‹ All tools</a>
+  <h1>Age calculator</h1>
+  <p class="lead">Exact age in years, months and days.</p>
+  <div class="box"><div class="fields">
+    <label>Date of birth<input type="date" id="ag-dob"></label>
+    <label>Age on this date<input type="date" id="ag-on"></label>
+  </div></div>
+  <div class="lcd" id="ag-out" aria-live="polite"></div>
+  <h3>How it works</h3>
+  <p>It counts completed years, months and days between the two dates. Exam and job forms often ask for your age on a cut-off date, so change the second date to that day.</p>
+</section>
+
+<section class="view" id="v-words" hidden>
+  <a class="back" href="#home">‹ All tools</a>
+  <h1>Word counter</h1>
+  <p class="lead">Paste or type your text.</p>
+  <div class="box"><textarea id="wc-text" aria-label="Your text" placeholder="Start typing"></textarea></div>
+  <div class="lcd" id="wc-out" aria-live="polite"></div>
+  <h3>How it works</h3>
+  <p>Useful when an assignment or application has a word limit. Reading time assumes about 200 words a minute.</p>
+</section>
+
+<!-- ======================= ELECTRONICS ======================= -->
+<section class="view" id="v-resistor" hidden>
+  <a class="back" href="#home">‹ All tools</a>
+  <h1>Resistor colour code</h1>
+  <p class="lead">Pick the band colours to read the value.</p>
+  <div class="box">
+    <svg class="draw" viewBox="0 0 320 90" role="img" aria-label="Resistor drawing with coloured bands">
+      <path d="M0 45H62M258 45H320" stroke="#8c96a0" stroke-width="6"/>
+      <rect x="60" y="15" width="200" height="60" rx="16" fill="#e8d2a4" stroke="#8f7445" stroke-width="2"/>
+      <g id="rs-bands"></g>
+    </svg>
+    <label>Number of bands<select id="rs-count"><option value="4">4 bands</option><option value="5">5 bands</option></select></label>
+    <div class="fields" id="rs-selects" style="margin-top:12px"></div>
+  </div>
+  <div class="lcd" id="rs-out" aria-live="polite"></div>
+  <h3>Find the colours for a value</h3>
+  <div class="box">
+    <div class="pair" style="margin-top:0">
+      <input type="number" inputmode="decimal" id="rs-val" placeholder="e.g. 4.7" aria-label="Resistance value">
+      <select id="rs-unit" aria-label="Resistance unit"><option value="1">Ω</option><option value="1000" selected>kΩ</option><option value="1000000">MΩ</option></select>
+    </div>
+    <div class="actions"><button type="button" class="btn" id="rs-find">Show colours</button></div>
+    <p id="rs-msg" style="margin:10px 0 0" aria-live="polite"></p>
+  </div>
+  <h3>How it works</h3>
+  <p>With 4 bands, the first two are digits, the third is the multiplier and the fourth is the tolerance. With 5 bands there are three digits. Keep the tolerance band on the right and read from left to right.</p>
+</section>
+
+<section class="view" id="v-ohm" hidden>
+  <a class="back" href="#home">‹ All tools</a>
+  <h1>Ohm's law calculator</h1>
+  <p class="lead">Fill any two boxes to get the other two.</p>
+  <div class="box">
+    <div class="fields wide">
+      <label>Voltage (V)<input type="number" inputmode="decimal" id="oh-v"></label>
+      <label>Current<span class="pair"><input type="number" inputmode="decimal" id="oh-i"><select id="oh-iu" aria-label="Current unit"><option value="1">A</option><option value="0.001">mA</option></select></span></label>
+      <label>Resistance<span class="pair"><input type="number" inputmode="decimal" id="oh-r"><select id="oh-ru" aria-label="Resistance unit"><option value="1">Ω</option><option value="1000">kΩ</option><option value="1000000">MΩ</option></select></span></label>
+      <label>Power<span class="pair"><input type="number" inputmode="decimal" id="oh-p"><select id="oh-pu" aria-label="Power unit"><option value="1">W</option><option value="0.001">mW</option></select></span></label>
+    </div>
+    <div class="actions"><button type="button" class="btn ghost" id="oh-clear">Clear</button></div>
+  </div>
+  <div class="lcd" id="oh-out" aria-live="polite"></div>
+  <h3>How it works</h3>
+  <p>Ohm's law is V = I × R, and power is P = V × I. Any two of the four values are enough to work out the rest.</p>
+</section>
+
+<section class="view" id="v-combine" hidden>
+  <a class="back" href="#home">‹ All tools</a>
+  <h1>Series and parallel calculator</h1>
+  <p class="lead">Total value of resistors, capacitors or inductors.</p>
+  <div class="box">
+    <label>Component<select id="sp-type"><option value="R">Resistors</option><option value="C">Capacitors</option><option value="L">Inductors</option></select></label>
+    <label style="margin-top:12px">Values, separated by commas<input type="text" id="sp-vals" placeholder="100, 220, 4.7k" autocomplete="off"></label>
+    <p class="lead" id="sp-help" style="margin:8px 0 0"></p>
+  </div>
+  <div class="lcd" id="sp-out" aria-live="polite"></div>
+  <h3>How it works</h3>
+  <p>Resistors and inductors add directly in series, while in parallel their reciprocals add. Capacitors behave the other way round. Inductor results assume no mutual coupling.</p>
+</section>
+
+<section class="view" id="v-capcode" hidden>
+  <a class="back" href="#home">‹ All tools</a>
+  <h1>Capacitor code reader</h1>
+  <p class="lead">Read the number printed on a ceramic capacitor.</p>
+  <div class="box"><label>Code<input type="text" id="cc-code" maxlength="5" placeholder="e.g. 104K" autocapitalize="characters" autocomplete="off"></label></div>
+  <div class="lcd" id="cc-out" aria-live="polite"></div>
+  <h3>How it works</h3>
+  <p>In a 3-digit code the first two digits are the value and the third is the number of zeros, in picofarads. So 104 is 100000 pF, which is 100 nF. A letter at the end gives the tolerance.</p>
+</section>
+
+<section class="view" id="v-led" hidden>
+  <a class="back" href="#home">‹ All tools</a>
+  <h1>LED resistor calculator</h1>
+  <p class="lead">Choose a series resistor that keeps your LED safe.</p>
+  <div class="box"><div class="fields">
+    <label>Supply voltage (V)<input type="number" inputmode="decimal" id="led-vs" value="5"></label>
+    <label>LED colour<select id="led-color"><option value="2">Red</option><option value="2.1">Yellow</option><option value="2.2">Green</option><option value="3">Blue</option><option value="3.2">White</option></select></label>
+    <label>LED voltage (V)<input type="number" inputmode="decimal" id="led-vf" value="2"></label>
+    <label>LED current (mA)<input type="number" inputmode="decimal" id="led-i" value="15"></label>
+    <label>LEDs in series<input type="number" inputmode="numeric" id="led-n" value="1"></label>
+  </div></div>
+  <div class="lcd" id="led-out" aria-live="polite"></div>
+  <h3>How it works</h3>
+  <p>R = (supply voltage − LED voltage) ÷ current. The result is rounded up to the next standard E12 value, so the current stays at or below your target. LED voltage varies between parts, so check the datasheet.</p>
+</section>
+
+<section class="view" id="v-timer555" hidden>
+  <a class="back" href="#home">‹ All tools</a>
+  <h1>555 timer calculator</h1>
+  <p class="lead">Frequency and pulse width for the NE555.</p>
+  <div class="box">
+    <label>Mode<select id="t5-mode"><option value="a">Astable (continuous pulses)</option><option value="m">Monostable (single pulse)</option></select></label>
+    <div class="fields" style="margin-top:12px">
+      <label><span id="t5-r1-label">R1 (kΩ)</span><input type="number" inputmode="decimal" id="t5-r1" value="1"></label>
+      <label id="t5-r2-wrap">R2 (kΩ)<input type="number" inputmode="decimal" id="t5-r2" value="10"></label>
+      <label>C (µF)<input type="number" inputmode="decimal" id="t5-c" value="10"></label>
+    </div>
+  </div>
+  <div class="lcd" id="t5-out" aria-live="polite"></div>
+  <h3>How it works</h3>
+  <p>In astable mode, high time = 0.693 × (R1 + R2) × C and low time = 0.693 × R2 × C. In monostable mode, one pulse lasts 1.1 × R × C. Real circuits differ a little because of part tolerance.</p>
+</section>
+
+<section class="view" id="v-rc" hidden>
+  <a class="back" href="#home">‹ All tools</a>
+  <h1>RC circuit calculator</h1>
+  <p class="lead">Time constant and filter cutoff frequency.</p>
+  <div class="box"><div class="fields wide">
+    <label>Resistance<span class="pair"><input type="number" inputmode="decimal" id="rc-r" value="10"><select id="rc-ru" aria-label="Resistance unit"><option value="1">Ω</option><option value="1000" selected>kΩ</option><option value="1000000">MΩ</option></select></span></label>
+    <label>Capacitance<span class="pair"><input type="number" inputmode="decimal" id="rc-c" value="100"><select id="rc-cu" aria-label="Capacitance unit"><option value="1e-12">pF</option><option value="1e-9" selected>nF</option><option value="1e-6">µF</option></select></span></label>
+  </div></div>
+  <div class="lcd" id="rc-out" aria-live="polite"></div>
+  <h3>How it works</h3>
+  <p>The time constant τ = R × C is the time a capacitor takes to charge to about 63%. A simple RC low-pass or high-pass filter has its cutoff at 1 ÷ (2π × R × C).</p>
+</section>
+
+<!-- ======================= DIGITAL ======================= -->
+<section class="view" id="v-numbers" hidden>
+  <a class="back" href="#home">‹ All tools</a>
+  <h1>Number system converter</h1>
+  <p class="lead">Binary, octal, decimal and hexadecimal, with codes and complements.</p>
+  <div class="box"><div class="fields">
+    <label>Number<input type="text" id="ns-val" maxlength="64" placeholder="e.g. 25.625" autocapitalize="characters" autocomplete="off"></label>
+    <label>It is written in<select id="ns-base"><option value="10">Decimal</option><option value="2">Binary</option><option value="8">Octal</option><option value="16">Hexadecimal</option></select></label>
+    <label>Bits for complement<select id="ns-bits"><option value="0">Auto</option><option value="8">8 bits</option><option value="16">16 bits</option><option value="32">32 bits</option></select></label>
+  </div></div>
+  <div class="lcd" id="ns-out" aria-live="polite"></div>
+  <h3>How it works</h3>
+  <p>Each place in a number is a power of its base. In Gray code only one bit changes between neighbouring numbers. The 1's complement flips every bit, and the 2's complement is the 1's complement plus one.</p>
+</section>
+
+<section class="view" id="v-truth" hidden>
+  <a class="back" href="#home">‹ All tools</a>
+  <h1>Truth table maker</h1>
+  <p class="lead">+ is OR, AB is AND, ' after a term is NOT, ^ is XOR.</p>
+  <div class="box">
+    <label>Boolean expression<input type="text" id="tt-expr" value="AB + A'C" maxlength="80" autocapitalize="characters" autocomplete="off" spellcheck="false"></label>
+    <div class="actions" id="tt-keys">
+      <button type="button" class="btn ghost" data-k="'">'</button>
+      <button type="button" class="btn ghost" data-k="+">+</button>
+      <button type="button" class="btn ghost" data-k="^">^</button>
+      <button type="button" class="btn ghost" data-k="(">(</button>
+      <button type="button" class="btn ghost" data-k=")">)</button>
+    </div>
+  </div>
+  <div class="lcd" id="tt-out" aria-live="polite"></div>
+  <div class="scroll"><table class="tt" id="tt-table"></table></div>
+  <h3>How it works</h3>
+  <p>The tool tries every combination of up to 6 variables. Minterms are the rows where the output is 1 (sum of products). Maxterms are the rows where it is 0 (product of sums).</p>
+</section>
+
+<section class="view" id="v-gates" hidden>
+  <a class="back" href="#home">‹ All tools</a>
+  <h1>Logic gates</h1>
+  <p class="lead">Pick a gate and tap the inputs.</p>
+  <div class="box">
+    <label>Gate<select id="lg-gate"><option>AND</option><option>OR</option><option>NOT</option><option>NAND</option><option>NOR</option><option>XOR</option><option>XNOR</option></select></label>
+    <svg class="draw" id="lg-svg" viewBox="0 0 170 100" role="img" aria-label="Logic gate symbol"></svg>
+    <div class="actions" style="justify-content:center">
+      <button type="button" class="btn ghost" id="lg-a" aria-pressed="false">A = 0</button>
+      <button type="button" class="btn ghost" id="lg-b" aria-pressed="false">B = 0</button>
+    </div>
+  </div>
+  <div class="lcd" id="lg-out" aria-live="polite"></div>
+  <div class="scroll"><table class="tt" id="lg-table"></table></div>
+  <h3>How it works</h3>
+  <p>NAND and NOR are called universal gates because any other gate can be built using only one of them.</p>
+</section>
+
+<!-- ======================= PAGES ======================= -->
+<section class="view" id="v-about" hidden>
+  <a class="back" href="#home">‹ All tools</a>
+  <h1>About</h1>
+  <p><span class="site-name">Student ToolKit</span> is a free set of tools for diploma and engineering students: result and attendance calculators, study helpers, and tools for electronics and digital circuits.</p>
+  <p>Every tool runs in your browser, loads fast and works on small phones.</p>
+  <p id="about-owner"></p>
+</section>
+
+<section class="view" id="v-privacy" hidden>
+  <a class="back" href="#home">‹ All tools</a>
+  <h1>Privacy policy</h1>
+  <p class="lead">Last updated: December 2026</p>
+  <h3>What you type</h3>
+  <p>This site has no login and no database of its own. Calculations happen in your browser. Your to-do list, exam dates and theme choice are saved in your browser's local storage on your device, and clearing browser data removes them.</p>
+  <h3>Advertising and cookies</h3>
+  <p>This site may show ads from Google AdSense. Third-party vendors, including Google, use cookies to serve ads based on your previous visits to this and other websites. Google's use of advertising cookies lets it and its partners show ads based on your visits. You can opt out of personalised ads in <a href="https://adssettings.google.com" target="_blank" rel="noopener">Google Ads Settings</a> or at <a href="https://www.aboutads.info" target="_blank" rel="noopener">aboutads.info</a>.</p>
+  <h3>Other services</h3>
+  <p>Fonts are loaded from Google Fonts, and the hosting company may keep normal server logs such as IP address and browser type. Some links may be affiliate links, which can earn us a commission at no extra cost to you.</p>
+  <h3>Contact</h3>
+  <p>Questions about this policy can be sent through the <a href="#contact">contact page</a>.</p>
+</section>
+
+<section class="view" id="v-disclaimer" hidden>
+  <a class="back" href="#home">‹ All tools</a>
+  <h1>Disclaimer</h1>
+  <p>These tools are for study and quick checks. Grading rules, attendance rules and component ratings differ between colleges and manufacturers. Check your college notice or the datasheet before you rely on a result.</p>
+  <p>Do not use the electronics tools to design mains-voltage or safety-critical circuits.</p>
+</section>
+
+<section class="view" id="v-contact" hidden>
+  <a class="back" href="#home">‹ All tools</a>
+  <h1>Contact</h1>
+  <p>Found a mistake or want a new tool? Send a message.</p>
+  <div class="actions" id="contact-links"></div>
+</section>
+
+<div id="related" hidden>
+  <h2>More tools</h2>
+  <div class="grid" id="related-grid"></div>
+</div>
+
+<div class="ad-slot"><!-- AD 3 (neeche): AdSense ad unit code yahan --></div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <nav>
+      <a href="#about">About</a>
+      <a href="#privacy">Privacy policy</a>
+      <a href="#disclaimer">Disclaimer</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div>© <span id="year"></span> <span class="site-name">Student ToolKit</span></div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+(function () {
+'use strict';
+
+/* ================= helpers ================= */
+const $ = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+function el(tag, cls, text) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text !== undefined) e.textContent = text;
+  return e;
+}
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const show = (id, html) => { $('#' + id).innerHTML = html; };
+const big = (v, lines) => '<div class="big">' + v + '</div>' + (lines || []).map(l => '<div>' + l + '</div>').join('');
+const hint = m => '<div class="hint">' + m + '</div>';
+const err = m => '<div class="err">' + m + '</div>';
+const table = rows => '<table>' + rows.map(r => '<tr><th>' + r[0] + '</th><td>' + r[1] + '</td></tr>').join('') + '</table>';
+const val = id => { const v = $('#' + id).value.trim(); return v === '' ? NaN : Number(v); };
+const round = (n, d) => Number(n.toFixed(d === undefined ? 2 : d)).toString();
+const sig = (n, s) => Number(n.toPrecision(s || 4)).toString();
+
+// 4700, 'Ω'  ->  "4.7 kΩ"
+function eng(value, unit) {
+  if (value === 0) return '0 ' + unit;
+  const v = Number(value.toPrecision(4));
+  const P = [[1e9,'G'],[1e6,'M'],[1e3,'k'],[1,''],[1e-3,'m'],[1e-6,'µ'],[1e-9,'n'],[1e-12,'p']];
+  const p = P.find(x => Math.abs(v) >= x[0] * 0.999999) || P[P.length - 1];
+  return sig(v / p[0]) + ' ' + p[1] + unit;
+}
+
+function load(key, fallback) {
+  try { const v = JSON.parse(localStorage.getItem('stk_' + key)); return Array.isArray(v) ? v : fallback; }
+  catch (e) { return fallback; }
+}
+function save(key, value) {
+  try { localStorage.setItem('stk_' + key, JSON.stringify(value)); } catch (e) {}
+}
+
+let toastTimer;
+function toast(msg) {
+  const t = $('#toast');
+  t.textContent = msg;
+  t.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { t.hidden = true; }, 2500);
+}
+function copyText(text, okMsg) {
+  const fallback = () => {
+    const ta = el('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    ta.remove();
+    toast(ok ? okMsg : 'Could not copy. Long-press the text to copy it.');
+  };
+  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(() => toast(okMsg), fallback);
+  else fallback();
+}
+
+const pad = n => String(n).padStart(2, '0');
+const todayStr = () => { const d = new Date(); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); };
+const parseDate = s => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s); return m ? { y: +m[1], m: +m[2], d: +m[3] } : null; };
+const dayNum = x => Math.round(Date.UTC(x.y, x.m - 1, x.d) / 864e5);
+const monthLen = (y, m) => new Date(Date.UTC(y, m, 0)).getUTCDate();
+function addMonths(date, k) {
+  const total = date.y * 12 + (date.m - 1) + k;
+  const y = Math.floor(total / 12), m = total % 12 + 1;
+  return { y: y, m: m, d: Math.min(date.d, monthLen(y, m)) };
+}
+const niceDate = s => { const x = parseDate(s); return new Date(x.y, x.m - 1, x.d).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }); };
+
+/* ================= tool list, search, pages ================= */
+// [id, type, symbol, name, short line, extra search words]
+const TOOLS = [
+  ['sgpa','study','SG','SGPA calculator','Semester result from credits','gpa grade marks'],
+  ['cgpa','study','CG','CGPA calculator','Result across semesters','gpa grade sgpa'],
+  ['percent','study','%','Percentage','Marks to percentage','calculator marks target'],
+  ['attend','study','75','Attendance','Classes you can miss','calculator bunk lecture 75'],
+  ['exam','study','D-7','Exam countdown','Days left for each paper','date timetable'],
+  ['pomodoro','study','25','Study timer','Focus and break sessions','pomodoro clock'],
+  ['todo','study','✓','To-do list','Assignments and practicals','task reminder'],
+  ['age','study','Yr','Age calculator','Exact age for forms','dob birthday date'],
+  ['words','study','Aa','Word counter','Words and characters','assignment essay letter'],
+  ['resistor','elec','Ω','Resistor colour code','4 and 5 band values','color bands'],
+  ['ohm','elec','VIR','Ohm\'s law','Volts, amps, ohms, watts','voltage current resistance power'],
+  ['combine','elec','∥','Series and parallel','Total R, C or L','resistor capacitor inductor equivalent'],
+  ['capcode','elec','104','Capacitor code','Read codes like 104K','capacitance ceramic'],
+  ['led','elec','LED','LED resistor','Safe resistor for an LED','diode current limit'],
+  ['timer555','elec','555','555 timer','Astable and monostable','frequency duty ic oscillator ne555'],
+  ['rc','elec','τ','RC circuit','Time constant and cutoff','filter capacitor frequency'],
+  ['numbers','digital','1010','Number converter','Binary, octal, decimal, hex','gray bcd excess complement base number system'],
+  ['truth','digital','AB','Truth table maker','From a Boolean expression','minterm maxterm logic sop pos'],
+  ['gates','digital','&','Logic gates','Try each gate live','and or not nand nor xor']
+];
+const CATS = { study: 'Study', elec: 'Electronics', digital: 'Digital circuits' };
+const HOME_TITLE = CONFIG.siteName + ': SGPA, Attendance and Electronics Calculators';
+let pageTitle = HOME_TITLE;
+let activeCat = 'all';
+
+function card(t) {
+  const a = el('a', 'card');
+  a.href = '#' + t[0];
+  a.appendChild(el('span', 'sym', t[2]));
+  const d = el('span');
+  d.appendChild(el('b', '', t[3]));
+  d.appendChild(el('small', '', t[4]));
+  a.appendChild(d);
+  return a;
+}
+function renderList() {
+  const q = $('#search').value.trim().toLowerCase();
+  const box = $('#tool-list');
+  box.textContent = '';
+  let found = 0;
+  Object.keys(CATS).forEach(cat => {
+    if (activeCat !== 'all' && activeCat !== cat) return;
+    const items = TOOLS.filter(t => t[1] === cat && (t[3] + ' ' + t[4] + ' ' + t[5]).toLowerCase().includes(q));
+    if (!items.length) return;
+    found += items.length;
+    box.appendChild(el('h2', '', CATS[cat]));
+    const grid = el('div', 'grid');
+    items.forEach(t => grid.appendChild(card(t)));
+    box.appendChild(grid);
+  });
+  $('#no-match').hidden = found > 0;
+  $('#no-match').textContent = 'No tool matches "' + q + '". Try a shorter word.';
+}
+[['all','All'], ['study','Study'], ['elec','Electronics'], ['digital','Digital']].forEach(c => {
+  const b = el('button', 'chip', c[1]);
+  b.type = 'button';
+  b.setAttribute('aria-pressed', String(c[0] === 'all'));
+  b.onclick = () => {
+    activeCat = c[0];
+    $$('#chips .chip').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    renderList();
+  };
+  $('#chips').appendChild(b);
+});
+$('#search').addEventListener('input', renderList);
+
+let homeScroll = 0;
+function route() {
+  let id = location.hash.slice(1) || 'home';
+  let view = document.getElementById('v-' + id);
+  if (!view) { id = 'home'; view = $('#v-home'); }
+  if (!$('#v-home').hidden && id !== 'home') homeScroll = window.scrollY;
+  $$('.view').forEach(v => { v.hidden = v !== view; });
+  const tool = TOOLS.find(t => t[0] === id);
+  pageTitle = id === 'home' ? HOME_TITLE : $('h1', view).textContent + ' | ' + CONFIG.siteName;
+  document.title = pageTitle;
+  $('#related').hidden = !tool;
+  if (tool) {
+    const same = TOOLS.filter(t => t[1] === tool[1]);
+    const i = same.indexOf(tool);
+    const grid = $('#related-grid');
+    grid.textContent = '';
+    same.slice(i + 1).concat(same.slice(0, i)).slice(0, 4).forEach(t => grid.appendChild(card(t)));
+  }
+  window.scrollTo(0, id === 'home' ? homeScroll : 0);
+}
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+window.addEventListener('hashchange', route);
+
+/* ================= SGPA / CGPA ================= */
+function addRow(boxId, labels, first, update) {
+  const row = el('div', 'row');
+  labels.forEach((label, i) => {
+    const input = el('input');
+    input.type = i === 0 ? 'text' : 'number';
+    if (i > 0) input.inputMode = 'decimal';
+    input.placeholder = i === 0 ? first : '';
+    input.setAttribute('aria-label', label);
+    row.appendChild(input);
+  });
+  const x = el('button', 'x', '✕');
+  x.type = 'button';
+  x.setAttribute('aria-label', 'Remove row');
+  x.onclick = () => { row.remove(); update(); };
+  row.appendChild(x);
+  $('#' + boxId).appendChild(row);
+}
+const rowValues = boxId => $$('#' + boxId + ' .row').map(r => $$('input', r).map(i => i.value.trim()));
+
+function sgpa() {
+  let credits = 0, points = 0, n = 0, partial = 0;
+  for (const r of rowValues('sgpa-rows')) {
+    if (r[1] === '' && r[2] === '') continue;
+    if (r[1] === '' || r[2] === '') { partial++; continue; }
+    const c = Number(r[1]), g = Number(r[2]);
+    if (!(c > 0)) return show('sgpa-out', err('Credits must be more than 0.'));
+    if (!(g >= 0 && g <= 10)) return show('sgpa-out', err('Grade points must be from 0 to 10.'));
+    credits += c; points += c * g; n++;
+  }
+  if (!n) return show('sgpa-out', hint('Fill credits and grade points to see your SGPA.'));
+  const lines = ['Subjects: ' + n, 'Total credits: ' + round(credits), 'Credit points: ' + round(points)];
+  if (partial) lines.push('Skipped ' + partial + ' half-filled row(s).');
+  show('sgpa-out', big('SGPA ' + (points / credits).toFixed(2), lines));
+}
+function cgpa() {
+  const rows = [];
+  for (const r of rowValues('cgpa-rows')) {
+    if (r[1] === '') continue;
+    const s = Number(r[1]);
+    if (!(s >= 0 && s <= 10)) return show('cgpa-out', err('SGPA must be from 0 to 10.'));
+    rows.push({ s: s, c: r[2] === '' ? null : Number(r[2]) });
+  }
+  if (!rows.length) return show('cgpa-out', hint('Enter at least one SGPA.'));
+  const withCredits = rows.filter(r => r.c !== null);
+  if (withCredits.length && withCredits.length < rows.length) return show('cgpa-out', err('Fill credits for every semester, or leave all credits empty.'));
+  if (withCredits.some(r => !(r.c > 0))) return show('cgpa-out', err('Credits must be more than 0.'));
+  let total = 0, weight = 0;
+  rows.forEach(r => { const w = r.c === null ? 1 : r.c; total += r.s * w; weight += w; });
+  show('cgpa-out', big('CGPA ' + (total / weight).toFixed(2), ['Semesters: ' + rows.length, withCredits.length ? 'Weighted by credits' : 'Simple average (no credits entered)']));
+}
+const addSubject = () => addRow('sgpa-rows', ['Subject name', 'Credits', 'Grade points'], 'Subject ' + ($$('#sgpa-rows .row').length + 1), sgpa);
+const addSemester = () => addRow('cgpa-rows', ['Semester name', 'SGPA', 'Credits'], 'Sem ' + ($$('#cgpa-rows .row').length + 1), cgpa);
+for (let i = 0; i < 5; i++) addSubject();
+for (let i = 0; i < 4; i++) addSemester();
+$('#sgpa-add').onclick = addSubject;
+$('#cgpa-add').onclick = addSemester;
+
+/* ================= percentage, attendance ================= */
+function percent() {
+  const got = val('pc-got'), max = val('pc-max'), target = val('pc-target');
+  if (isNaN(got) || isNaN(max)) return show('pc-out', hint('Enter marks obtained and total marks.'));
+  if (!(max > 0) || got < 0 || got > max) return show('pc-out', err('Marks must be from 0 to the total.'));
+  const lines = [round(got) + ' out of ' + round(max)];
+  if (!isNaN(target)) {
+    if (target < 0 || target > 100) lines.push('Target must be from 0 to 100.');
+    else {
+      const need = target * max / 100;
+      lines.push(got >= need - 1e-9
+        ? 'Target ' + round(target) + '% reached.'
+        : 'For ' + round(target) + '% you need ' + round(need) + ' marks, ' + round(need - got) + ' more.');
+    }
+  }
+  show('pc-out', big(round(got / max * 100) + ' %', lines));
+}
+function attend() {
+  const a = val('at-got'), t = val('at-all'), p = val('at-need');
+  if (isNaN(a) || isNaN(t) || isNaN(p)) return show('at-out', hint('Enter classes attended and classes held.'));
+  if (!Number.isInteger(a) || !Number.isInteger(t) || a < 0 || t <= 0 || a > t) return show('at-out', err('Use whole numbers. Attended cannot be more than held.'));
+  if (!(p > 0 && p <= 100)) return show('at-out', err('Required % must be from 1 to 100.'));
+  const now = a / t * 100;
+  let line;
+  if (now >= p - 1e-9) {
+    const miss = Math.floor((100 * a - p * t) / p + 1e-9);
+    line = miss > 0
+      ? 'You can miss the next ' + miss + ' class(es) and stay at ' + round(p) + '% or more.'
+      : 'You are at the limit. Do not miss the next class.';
+  } else if (p === 100) {
+    line = '100% cannot be reached after missing a class.';
+  } else {
+    const need = Math.ceil((p * t - 100 * a) / (100 - p) - 1e-9);
+    line = 'Attend the next ' + need + ' class(es) without a miss to reach ' + round(p) + '%.';
+  }
+  show('at-out', big(now.toFixed(2) + ' %', [line]));
+}
+
+/* ================= exam countdown ================= */
+let exams = load('exams', []).filter(x => x && x.name && parseDate(x.date || ''));
+function renderExams() {
+  const list = $('#ex-list');
+  list.textContent = '';
+  const today = dayNum(parseDate(todayStr()));
+  const left = x => dayNum(parseDate(x.date)) - today;
+  exams.sort((a, b) => a.date.localeCompare(b.date));
+  exams.forEach((x, i) => {
+    const d = left(x);
+    const li = el('li');
+    const info = el('div', 'grow');
+    info.appendChild(el('b', '', x.name));
+    info.appendChild(el('small', '', niceDate(x.date)));
+    li.appendChild(info);
+    li.appendChild(el('b', '', d > 1 ? d + ' days' : d === 1 ? 'tomorrow' : d === 0 ? 'today' : 'over'));
+    const del = el('button', 'x', '✕');
+    del.type = 'button';
+    del.setAttribute('aria-label', 'Delete ' + x.name);
+    del.onclick = () => { exams.splice(i, 1); save('exams', exams); renderExams(); };
+    li.appendChild(del);
+    list.appendChild(li);
+  });
+  const next = exams.find(x => left(x) >= 0);
+  if (!next) return show('ex-out', hint('Add an exam to see the days left.'));
+  const d = left(next);
+  show('ex-out', big(d === 0 ? 'Today' : d + (d === 1 ? ' day' : ' days'), [(d === 0 ? 'Exam: ' : 'left for ') + esc(next.name), 'All the best!']));
+}
+function addExam() {
+  const name = $('#ex-name').value.trim(), date = $('#ex-date').value;
+  if (!name || !parseDate(date)) return toast('Type the exam name and pick a date.');
+  exams.push({ name: name, date: date });
+  save('exams', exams);
+  $('#ex-name').value = '';
+  $('#ex-date').value = '';
+  renderExams();
+}
+$('#ex-add').onclick = addExam;
+$('#ex-name').addEventListener('keydown', e => { if (e.key === 'Enter') addExam(); });
+
+/* ================= study timer ================= */
+let pmTotal = 25 * 60, pmLeft = pmTotal, pmEnd = 0, pmTimer = null, pmMode = 'Focus', pmDone = 0, audio = null;
+const clock = s => pad(Math.floor(s / 60)) + ':' + pad(s % 60);
+function pmDraw() {
+  $('#pm-time').textContent = clock(pmLeft);
+  if (pmTimer) document.title = clock(pmLeft) + ' ' + pmMode;
+}
+function pmStop() {
+  clearInterval(pmTimer);
+  pmTimer = null;
+  document.title = pageTitle;
+}
+function pmSet(minutes) {
+  pmStop();
+  pmTotal = pmLeft = Math.round(minutes * 60);
+  $('#pm-start').textContent = 'Start';
+  $('#pm-msg').textContent = pmMode + ': press Start.';
+  pmDraw();
+}
+function beep() {
+  if (!audio) return;
+  try {
+    [0, 0.35, 0.7].forEach(at => {
+      const o = audio.createOscillator(), g = audio.createGain();
+      o.frequency.value = 880;
+      g.gain.value = 0.2;
+      o.connect(g);
+      g.connect(audio.destination);
+      o.start(audio.currentTime + at);
+      o.stop(audio.currentTime + at + 0.22);
+    });
+  } catch (e) {}
+}
+function pmTick() {
+  pmLeft = Math.max(0, Math.ceil((pmEnd - Date.now()) / 1000));
+  pmDraw();
+  if (pmLeft > 0) return;
+  pmStop();
+  beep();
+  if (navigator.vibrate) navigator.vibrate([300, 150, 300]);
+  if (pmMode === 'Focus') pmDone++;
+  $('#pm-start').textContent = 'Start';
+  $('#pm-msg').textContent = pmMode === 'Focus' ? 'Done! Focus rounds finished: ' + pmDone + '. Take a break.' : 'Break over. Start the next round.';
+}
+$('#pm-start').onclick = () => {
+  if (pmTimer) {
+    pmLeft = Math.max(0, Math.ceil((pmEnd - Date.now()) / 1000));
+    pmStop();
+    $('#pm-start').textContent = 'Resume';
+    $('#pm-msg').textContent = 'Paused.';
+    return;
+  }
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (AC) { audio = audio || new AC(); audio.resume(); }
+  } catch (e) {}
+  if (pmLeft <= 0) pmLeft = pmTotal;
+  pmEnd = Date.now() + pmLeft * 1000;
+  pmTimer = setInterval(pmTick, 250);
+  $('#pm-start').textContent = 'Pause';
+  $('#pm-msg').textContent = pmMode + ' running.';
+  pmDraw();
+};
+const pmInput = () => { const m = val('pm-min'); return m >= 1 && m <= 180 ? m : null; };
+$('#pm-reset').onclick = () => pmSet(pmInput() || pmTotal / 60);
+$('#pm-min').addEventListener('input', () => { if (!pmTimer && pmInput()) pmSet(pmInput()); });
+$('#pm-min').addEventListener('change', () => { if (!pmInput()) toast('Choose 1 to 180 minutes.'); });
+$$('#pm-modes .chip').forEach(b => {
+  b.onclick = () => {
+    pmMode = b.dataset.mode;
+    $$('#pm-modes .chip').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    $('#pm-min').value = b.dataset.min;
+    pmSet(Number(b.dataset.min));
+  };
+});
+
+/* ================= to-do ================= */
+let todos = load('todos', []).filter(x => x && x.text);
+function renderTodos() {
+  const list = $('#td-list');
+  list.textContent = '';
+  todos.forEach((t, i) => {
+    const li = el('li');
+    const check = el('input');
+    check.type = 'checkbox';
+    check.checked = !!t.done;
+    check.setAttribute('aria-label', 'Done: ' + t.text);
+    check.onchange = () => { t.done = check.checked; save('todos', todos); renderTodos(); };
+    li.appendChild(check);
+    li.appendChild(el('span', t.done ? 'grow done' : 'grow', t.text));
+    const del = el('button', 'x', '✕');
+    del.type = 'button';
+    del.setAttribute('aria-label', 'Delete ' + t.text);
+    del.onclick = () => { todos.splice(i, 1); save('todos', todos); renderTodos(); };
+    li.appendChild(del);
+    list.appendChild(li);
+  });
+  const open = todos.filter(t => !t.done).length;
+  $('#td-count').textContent = todos.length ? open + ' task(s) left.' : 'No tasks yet. Add your first one above.';
+  $('#td-clear').hidden = !todos.some(t => t.done);
+}
+function addTodo() {
+  const text = $('#td-text').value.trim();
+  if (!text) return;
+  todos.push({ text: text, done: false });
+  save('todos', todos);
+  $('#td-text').value = '';
+  renderTodos();
+}
+$('#td-add').onclick = addTodo;
+$('#td-text').addEventListener('keydown', e => { if (e.key === 'Enter') addTodo(); });
+$('#td-clear').onclick = () => { todos = todos.filter(t => !t.done); save('todos', todos); renderTodos(); };
+
+/* ================= age, words ================= */
+function age() {
+  const b = parseDate($('#ag-dob').value), t = parseDate($('#ag-on').value);
+  if (!b || !t || b.y < 1900 || t.y < 1900) return show('ag-out', hint('Pick your date of birth.'));
+  if (dayNum(b) > dayNum(t)) return show('ag-out', err('Date of birth is after the other date.'));
+  let months = (t.y - b.y) * 12 + (t.m - b.m);
+  let anchor = addMonths(b, months);
+  if (dayNum(anchor) > dayNum(t)) anchor = addMonths(b, --months);
+  const days = dayNum(t) - dayNum(anchor), years = Math.floor(months / 12), mm = months % 12;
+  const next = addMonths(b, (years + 1) * 12);
+  const birthday = mm === 0 && days === 0 && years > 0;
+  show('ag-out', big(years + ' years', [
+    mm + ' months, ' + days + ' days',
+    'Total days: ' + (dayNum(t) - dayNum(b)).toLocaleString('en-IN'),
+    birthday ? 'It is a birthday on this date!' : 'Next birthday in ' + (dayNum(next) - dayNum(t)) + ' day(s)'
+  ]));
+}
+function words() {
+  const text = $('#wc-text').value;
+  const w = text.trim() ? text.trim().split(/\s+/).length : 0;
+  const sentences = text.split(/[.!?।]+(?=\s|$)/).filter(s => s.trim()).length;
+  show('wc-out', table([
+    ['Words', w],
+    ['Characters', Array.from(text).length],
+    ['Without spaces', Array.from(text.replace(/\s/g, '')).length],
+    ['Sentences', sentences],
+    ['Reading time', w === 0 ? '0 min' : w < 200 ? 'under 1 min' : Math.ceil(w / 200) + ' min']
+  ]));
+}
+
+/* ================= resistor ================= */
+// name, colour, digit, multiplier power, tolerance %
+const RC = [
+  ['Black','#151515',0,0,null], ['Brown','#8b4a1c',1,1,1], ['Red','#d32f2f',2,2,2], ['Orange','#f57c00',3,3,null],
+  ['Yellow','#fdd835',4,4,null], ['Green','#2e7d32',5,5,0.5], ['Blue','#1565c0',6,6,0.25], ['Violet','#7b1fa2',7,7,0.1],
+  ['Grey','#8a8f94',8,8,0.05], ['White','#fafafa',9,9,null], ['Gold','#c9a227',null,-1,5], ['Silver','#b9c0c8',null,-2,10]
+];
+const MULT = { '-2':'×0.01', '-1':'×0.1', 0:'×1', 1:'×10', 2:'×100', 3:'×1k', 4:'×10k', 5:'×100k', 6:'×1M', 7:'×10M', 8:'×100M', 9:'×1G' };
+const colour = name => RC.find(c => c[0] === name);
+function buildBands(chosen) {
+  const five = $('#rs-count').value === '5';
+  const roles = five ? ['d1','d','d','m','t'] : ['d1','d','m','t'];
+  const names = five ? ['1st digit','2nd digit','3rd digit','Multiplier','Tolerance'] : ['1st digit','2nd digit','Multiplier','Tolerance'];
+  const start = chosen || (five ? ['Brown','Black','Black','Brown','Brown'] : ['Brown','Black','Red','Gold']);
+  const box = $('#rs-selects');
+  box.textContent = '';
+  roles.forEach((role, i) => {
+    const label = el('label', '', names[i]);
+    const select = el('select');
+    select.dataset.role = role;
+    RC.filter(c => role === 'm' ? true : role === 't' ? c[4] !== null : c[2] !== null && !(role === 'd1' && c[2] === 0))
+      .forEach(c => {
+        const extra = role === 'm' ? MULT[c[3]] : role === 't' ? '±' + c[4] + '%' : c[2];
+        const o = el('option', '', c[0] + ' (' + extra + ')');
+        o.value = c[0];
+        select.appendChild(o);
+      });
+    select.value = start[i];
+    label.appendChild(select);
+    box.appendChild(label);
+  });
+  resistor();
+}
+function resistor() {
+  const picks = $$('#rs-selects select').map(s => colour(s.value));
+  if (!picks.length) return;
+  const n = picks.length;
+  const x = n === 5 ? [84,108,132,156,222] : [90,120,150,220];
+  $('#rs-bands').innerHTML = picks.map((c, i) => '<rect x="' + x[i] + '" y="16" width="14" height="58" fill="' + c[1] + '"/>').join('');
+  const digits = Number(picks.slice(0, n - 2).map(c => c[2]).join(''));
+  const value = digits * Math.pow(10, picks[n - 2][3]);
+  const tol = picks[n - 1][4];
+  show('rs-out', big(eng(value, 'Ω') + ' ±' + tol + '%', ['Lowest: ' + eng(value * (1 - tol / 100), 'Ω'), 'Highest: ' + eng(value * (1 + tol / 100), 'Ω')]));
+}
+$('#rs-count').addEventListener('change', () => buildBands());
+$('#rs-selects').addEventListener('change', resistor);
+$('#rs-find').onclick = () => {
+  const v = val('rs-val') * Number($('#rs-unit').value);
+  const msg = $('#rs-msg');
+  if (!(v > 0)) { msg.textContent = 'Type a value above 0.'; return; }
+  let power = Math.floor(Math.log10(v)) - 1;
+  let d = Math.round(v / Math.pow(10, power));
+  if (d >= 100) { d = Math.round(d / 10); power++; }
+  if (power < -2 || power > 9) { msg.textContent = 'That value is outside the 4-band range (0.1 Ω to 99 GΩ).'; return; }
+  const byDigit = k => RC.find(c => c[2] === k)[0];
+  const bands = [byDigit(Math.floor(d / 10)), byDigit(d % 10), RC.find(c => c[3] === power)[0], 'Gold'];
+  $('#rs-count').value = '4';
+  buildBands(bands);
+  const shown = d * Math.pow(10, power);
+  msg.textContent = (Math.abs(shown - v) <= v * 1e-9 ? '' : '4 bands cannot show this exactly. Nearest is ' + eng(shown, 'Ω') + '. ') + 'Bands: ' + bands.join(', ') + '.';
+};
+
+/* ================= Ohm, series/parallel, capacitor ================= */
+function ohm() {
+  const get = (id, unit) => $('#' + id).value.trim() === '' ? null : val(id) * (unit ? Number($('#' + unit).value) : 1);
+  let v = get('oh-v'), i = get('oh-i', 'oh-iu'), r = get('oh-r', 'oh-ru'), p = get('oh-p', 'oh-pu');
+  const given = [v, i, r, p].filter(x => x !== null);
+  if (given.length < 2) return show('oh-out', hint('Fill any two boxes.'));
+  if (given.length > 2) return show('oh-out', err('Fill only two boxes. Empty the others.'));
+  if (given.some(x => !(x > 0))) return show('oh-out', err('Use values above 0.'));
+  if (v !== null && i !== null) { r = v / i; p = v * i; }
+  else if (v !== null && r !== null) { i = v / r; p = v * v / r; }
+  else if (v !== null && p !== null) { i = p / v; r = v * v / p; }
+  else if (i !== null && r !== null) { v = i * r; p = i * i * r; }
+  else if (i !== null && p !== null) { v = p / i; r = p / (i * i); }
+  else { v = Math.sqrt(p * r); i = Math.sqrt(p / r); }
+  show('oh-out', table([['Voltage', eng(v, 'V')], ['Current', eng(i, 'A')], ['Resistance', eng(r, 'Ω')], ['Power', eng(p, 'W')]]));
+}
+$('#oh-clear').onclick = () => { ['oh-v','oh-i','oh-r','oh-p'].forEach(id => { $('#' + id).value = ''; }); ohm(); };
+
+function parseEng(s, plain) {
+  const m = /^(\d*\.?\d+)\s*([pnuµμmkKMG]?)\s*(?:Ω|[Oo]hms?|[Ff]|[Hh])?$/.exec(s.trim());
+  if (!m) return NaN;
+  const mult = { p:1e-12, n:1e-9, u:1e-6, 'µ':1e-6, 'μ':1e-6, m:1e-3, k:1e3, K:1e3, M:1e6, G:1e9 };
+  return Number(m[1]) * (m[2] ? mult[m[2]] : plain);
+}
+function combine() {
+  const type = $('#sp-type').value;
+  const info = {
+    R: { unit: 'Ω', plain: 1, help: 'A plain number means ohms. k and M also work: 4.7k', example: '100, 220, 4.7k' },
+    C: { unit: 'F', plain: 1e-6, help: 'A plain number means µF. u, n and p also work: 100n', example: '10, 22, 100n' },
+    L: { unit: 'H', plain: 1e-3, help: 'A plain number means mH. u and m also work: 220u', example: '10, 22, 220u' }
+  }[type];
+  $('#sp-help').textContent = info.help;
+  $('#sp-vals').placeholder = info.example;
+  const parts = $('#sp-vals').value.split(/[,;]+/).map(s => s.trim()).filter(Boolean);
+  if (parts.length < 2) return show('sp-out', hint('Enter at least two values.'));
+  const nums = parts.map(s => parseEng(s, info.plain));
+  const bad = nums.findIndex(n => !(n > 0));
+  if (bad >= 0) return show('sp-out', err('Cannot read "' + esc(parts[bad]) + '". Put a comma between values.'));
+  const sum = nums.reduce((a, b) => a + b, 0);
+  const inverse = 1 / nums.reduce((a, b) => a + 1 / b, 0);
+  show('sp-out', table([
+    ['Series', eng(type === 'C' ? inverse : sum, info.unit)],
+    ['Parallel', eng(type === 'C' ? sum : inverse, info.unit)],
+    ['Parts', nums.length]
+  ]));
+}
+function capcode() {
+  const raw = $('#cc-code').value.trim().toUpperCase();
+  if (!raw) return show('cc-out', hint('Type the code, for example 104K.'));
+  const m = /^(\d{1,3})\s*([BCDFGJKMZ])?$/.exec(raw);
+  if (!m) return show('cc-out', err('Use 1 to 3 digits and an optional letter, like 104K.'));
+  let pf = Number(m[1]);
+  if (m[1].length === 3) {
+    const zeros = Number(m[1][2]);
+    pf = Number(m[1].slice(0, 2)) * (zeros === 8 ? 0.01 : zeros === 9 ? 0.1 : Math.pow(10, zeros));
+  }
+  if (!(pf > 0)) return show('cc-out', err('This code gives zero. Check the digits.'));
+  const tol = { B:'±0.1 pF', C:'±0.25 pF', D:'±0.5 pF', F:'±1%', G:'±2%', J:'±5%', K:'±10%', M:'±20%', Z:'+80% / −20%' };
+  const lines = [sig(pf, 6) + ' pF', sig(pf / 1000, 6) + ' nF', sig(pf / 1e6, 6) + ' µF'];
+  if (m[2]) lines.push('Tolerance: ' + tol[m[2]]);
+  show('cc-out', big(eng(pf * 1e-12, 'F'), lines));
+}
+
+/* ================= LED, 555, RC ================= */
+function nextE12(r) {
+  const E = [1, 1.2, 1.5, 1.8, 2.2, 2.7, 3.3, 3.9, 4.7, 5.6, 6.8, 8.2];
+  const base = Math.pow(10, Math.floor(Math.log10(r)));
+  const found = E.find(e => e * base >= r * (1 - 1e-9));
+  return found ? Number((found * base).toPrecision(2)) : base * 10;
+}
+function led() {
+  const vs = val('led-vs'), vf = val('led-vf'), i = val('led-i') / 1000, n = val('led-n');
+  if (!(vs > 0 && vf > 0 && i > 0 && n >= 1 && Number.isInteger(n))) return show('led-out', hint('Fill all boxes with values above 0.'));
+  const drop = vs - n * vf;
+  if (!(drop > 1e-9)) return show('led-out', err('Supply is too low. Use fewer LEDs in series or a higher voltage.'));
+  const exact = drop / i, std = nextE12(exact), power = drop * drop / std;
+  const ratings = [[0.125,'1/8 W'], [0.25,'1/4 W'], [0.5,'1/2 W'], [1,'1 W'], [2,'2 W'], [5,'5 W'], [10,'10 W']];
+  const rating = ratings.find(x => x[0] >= 2 * power);
+  show('led-out', big('Use ' + eng(std, 'Ω'), [
+    'Calculated: ' + eng(exact, 'Ω'),
+    'LED current: ' + eng(drop / std, 'A'),
+    'Resistor heat: ' + eng(power, 'W'),
+    rating ? 'Pick a ' + rating[1] + ' or bigger resistor' : 'Too much heat: use an LED driver circuit'
+  ]));
+}
+$('#led-color').addEventListener('change', () => { $('#led-vf').value = $('#led-color').value; led(); });
+
+function timer555() {
+  const mono = $('#t5-mode').value === 'm';
+  $('#t5-r2-wrap').hidden = mono;
+  $('#t5-r1-label').textContent = mono ? 'R (kΩ)' : 'R1 (kΩ)';
+  const r1 = val('t5-r1') * 1000, r2 = val('t5-r2') * 1000, c = val('t5-c') * 1e-6;
+  if (!(r1 > 0 && c > 0 && (mono || r2 > 0))) return show('t5-out', hint('Fill all boxes with values above 0.'));
+  if (mono) {
+    const t = 1.1 * r1 * c;
+    return show('t5-out', big(eng(t, 's'), ['Output stays high this long after a trigger']));
+  }
+  const high = Math.LN2 * (r1 + r2) * c, low = Math.LN2 * r2 * c, period = high + low;
+  show('t5-out', big(eng(1 / period, 'Hz'), [
+    'Period: ' + eng(period, 's'),
+    'High time: ' + eng(high, 's'),
+    'Low time: ' + eng(low, 's'),
+    'Duty cycle: ' + round(high / period * 100) + ' %'
+  ]));
+}
+function rc() {
+  const r = val('rc-r') * Number($('#rc-ru').value), c = val('rc-c') * Number($('#rc-cu').value);
+  if (!(r > 0 && c > 0)) return show('rc-out', hint('Enter R and C above 0.'));
+  const tau = r * c;
+  show('rc-out', big('τ = ' + eng(tau, 's'), ['Nearly full charge (5τ): ' + eng(5 * tau, 's'), 'Cutoff frequency: ' + eng(1 / (2 * Math.PI * tau), 'Hz')]));
+}
+
+/* ================= number converter ================= */
+function numbers() {
+  const raw = $('#ns-val').value.replace(/[\s_]/g, '');
+  const base = Number($('#ns-base').value);
+  if (!raw) return show('ns-out', hint('Type a number to convert it.'));
+  const digit = { 2: '[01]', 8: '[0-7]', 10: '[0-9]', 16: '[0-9a-fA-F]' }[base];
+  if (!new RegExp('^(?=\\.?' + digit + ')' + digit + '*(\\.' + digit + '*)?$').test(raw)) {
+    return show('ns-out', err('This is not a valid number for the base you chose.'));
+  }
+  const parts = raw.split('.');
+  const B = BigInt(base), ZERO = BigInt(0), ONE = BigInt(1);
+  const read = s => Array.from(s).reduce((a, ch) => a * B + BigInt(parseInt(ch, base)), ZERO);
+  const whole = read(parts[0] || '0');
+  const frac = read(parts[1] || '');
+  let den = ONE;
+  for (let i = 0; i < (parts[1] || '').length; i++) den *= B;
+  const to = b => {
+    let out = whole.toString(b).toUpperCase();
+    if (frac > ZERO) {
+      let rest = frac, digits = '';
+      for (let i = 0; i < 12 && rest > ZERO; i++) {
+        rest *= BigInt(b);
+        digits += (rest / den).toString(b).toUpperCase();
+        rest %= den;
+      }
+      out += '.' + digits + (rest > ZERO ? '…' : '');
+    }
+    return out;
+  };
+  const rows = [['Decimal', to(10)], ['Binary', to(2)], ['Octal', to(8)], ['Hex', to(16)]];
+  if (frac === ZERO) {
+    const bin = whole.toString(2);
+    const code = add => Array.from(whole.toString(10)).map(d => (Number(d) + add).toString(2).padStart(4, '0')).join(' ');
+    rows.push(['BCD', code(0)], ['Excess-3', code(3)], ['Gray code', (whole ^ (whole >> ONE)).toString(2).padStart(bin.length, '0')]);
+    const width = Number($('#ns-bits').value) || [8, 16, 32, 64].find(w => w >= bin.length) || bin.length;
+    if (bin.length > width) {
+      rows.push(['Complements', 'This number needs more than ' + width + ' bits']);
+    } else {
+      const mod = ONE << BigInt(width);
+      rows.push(["1's (" + width + ' bit)', (mod - ONE - whole).toString(2).padStart(width, '0')]);
+      rows.push(["2's (" + width + ' bit)', ((mod - whole) % mod).toString(2).padStart(width, '0')]);
+    }
+  }
+  show('ns-out', table(rows));
+}
+
+/* ================= truth table ================= */
+function parseBool(src) {
+  const s = src.toUpperCase().replace(/\s+/g, '').replace(/[’‘′`´]/g, "'").replace(/[·•]/g, '.').replace(/⊕/g, '^');
+  let i = 0;
+  const is = chars => i < s.length && chars.indexOf(s[i]) >= 0;
+  const startsTerm = () => i < s.length && /[A-Z01(!~]/.test(s[i]);
+  function or() { let a = xor(); while (is('+|')) { i++; a = ['or', a, xor()]; } return a; }
+  function xor() { let a = and(); while (is('^')) { i++; a = ['xor', a, and()]; } return a; }
+  function and() {
+    let a = not();
+    for (;;) {
+      if (is('.*&')) { i++; a = ['and', a, not()]; }
+      else if (startsTerm()) a = ['and', a, not()];
+      else return a;
+    }
+  }
+  function not() {
+    if (is('!~')) { i++; return ['not', not()]; }
+    let a = atom();
+    while (is("'")) { i++; a = ['not', a]; }
+    return a;
+  }
+  function atom() {
+    const c = s[i];
+    if (c && /[A-Z]/.test(c)) { i++; return ['var', c]; }
+    if (c === '0' || c === '1') { i++; return ['num', Number(c)]; }
+    if (c === '(') {
+      i++;
+      const a = or();
+      if (s[i] !== ')') throw new Error('A bracket is not closed.');
+      i++;
+      return a;
+    }
+    throw new Error(c ? 'Check the symbol "' + c + '".' : 'The expression ends too early.');
+  }
+  const tree = or();
+  if (i < s.length) throw new Error('Check the symbol "' + s[i] + '".');
+  return { tree: tree, vars: Array.from(new Set(s.match(/[A-Z]/g) || [])).sort() };
+}
+function evalBool(t, env) {
+  switch (t[0]) {
+    case 'var': return env[t[1]];
+    case 'num': return t[1];
+    case 'not': return 1 - evalBool(t[1], env);
+    case 'and': return evalBool(t[1], env) & evalBool(t[2], env);
+    case 'or': return evalBool(t[1], env) | evalBool(t[2], env);
+    default: return evalBool(t[1], env) ^ evalBool(t[2], env);
+  }
+}
+function truth() {
+  const src = $('#tt-expr').value;
+  const tableEl = $('#tt-table');
+  tableEl.innerHTML = '';
+  if (!src.trim()) return show('tt-out', hint("Type an expression like AB + A'C."));
+  let parsed;
+  try { parsed = parseBool(src); } catch (e) { return show('tt-out', err(esc(e.message))); }
+  const vars = parsed.vars, n = vars.length;
+  if (n > 6) return show('tt-out', err('Use 6 variables or fewer.'));
+  const ones = [], zeros = [];
+  let html = '<tr>' + vars.map(v => '<th>' + v + '</th>').join('') + '<th>Y</th></tr>';
+  for (let row = 0; row < (1 << n); row++) {
+    const env = {};
+    vars.forEach((v, k) => { env[v] = (row >> (n - 1 - k)) & 1; });
+    const y = evalBool(parsed.tree, env);
+    (y ? ones : zeros).push(row);
+    html += '<tr>' + vars.map(v => '<td>' + env[v] + '</td>').join('') + '<td><b>' + y + '</b></td></tr>';
+  }
+  tableEl.innerHTML = html;
+  if (!n) return show('tt-out', big('Y = ' + (ones.length ? 1 : 0), ['Constant expression']));
+  const list = a => a.length ? a.join(', ') : 'none';
+  show('tt-out', table([['Variables', vars.join(', ')], ['Minterms Σm', list(ones)], ['Maxterms ΠM', list(zeros)]]));
+}
+$$('#tt-keys button').forEach(b => {
+  b.onclick = () => {
+    const input = $('#tt-expr');
+    const from = input.selectionStart === null ? input.value.length : input.selectionStart;
+    const end = input.selectionEnd === null ? from : input.selectionEnd;
+    input.value = input.value.slice(0, from) + b.dataset.k + input.value.slice(end);
+    input.focus();
+    input.setSelectionRange(from + 1, from + 1);
+    truth();
+  };
+});
+
+/* ================= logic gates ================= */
+const GATES = {
+  AND:  { f: (a, b) => a & b,       eq: 'Y = A · B' },
+  OR:   { f: (a, b) => a | b,       eq: 'Y = A + B' },
+  NOT:  { f: a => 1 - a,            eq: "Y = A'" },
+  NAND: { f: (a, b) => 1 - (a & b), eq: "Y = (A · B)'" },
+  NOR:  { f: (a, b) => 1 - (a | b), eq: "Y = (A + B)'" },
+  XOR:  { f: (a, b) => a ^ b,       eq: 'Y = A ⊕ B' },
+  XNOR: { f: (a, b) => 1 - (a ^ b), eq: "Y = (A ⊕ B)'" }
+};
+let inA = 0, inB = 0;
+function gates() {
+  const name = $('#lg-gate').value, g = GATES[name], single = name === 'NOT';
+  const y = g.f(inA, inB);
+  const wire = (d, on) => '<path d="' + d + '" fill="none" stroke="' + (on ? '#e0382d' : 'currentColor') + '" stroke-width="3"/>';
+  const shape = d => '<path d="' + d + '" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>';
+  const text = (x, yy, t) => '<text x="' + x + '" y="' + yy + '" font-size="12" font-weight="600" fill="currentColor">' + t + '</text>';
+  const bubble = /NOT|NAND|NOR|XNOR/.test(name);
+  const isAnd = name === 'AND' || name === 'NAND';
+  const isX = name === 'XOR' || name === 'XNOR';
+  let body, tip, inEnd;
+  if (single) { body = shape('M45 22L100 50L45 78Z'); tip = 100; inEnd = 45; }
+  else if (isAnd) { body = shape('M45 20H75A30 30 0 0 1 75 80H45Z'); tip = 105; inEnd = 45; }
+  else {
+    body = shape('M40 20C62 20 88 28 108 50C88 72 62 80 40 80C53 62 53 38 40 20Z');
+    tip = 108; inEnd = 49;
+    if (isX) { body += shape('M31 20C44 38 44 62 31 80'); inEnd = 40; }
+  }
+  let svg = single
+    ? wire('M14 50H' + inEnd, inA) + text(2, 54, 'A')
+    : wire('M14 35H' + inEnd, inA) + wire('M14 65H' + inEnd, inB) + text(2, 39, 'A') + text(2, 69, 'B');
+  svg += body;
+  if (bubble) { svg += '<circle cx="' + (tip + 6) + '" cy="50" r="5.5" fill="none" stroke="currentColor" stroke-width="3"/>'; tip += 12; }
+  svg += wire('M' + tip + ' 50H154', y) + text(158, 54, 'Y');
+  $('#lg-svg').innerHTML = svg;
+  [['lg-a', 'A', inA], ['lg-b', 'B', inB]].forEach(x => {
+    const btn = $('#' + x[0]);
+    btn.textContent = x[1] + ' = ' + x[2];
+    btn.setAttribute('aria-pressed', String(!!x[2]));
+  });
+  $('#lg-b').hidden = single;
+  show('lg-out', big('<span class="led' + (y ? ' on' : '') + '"></span>Y = ' + y, [g.eq]));
+  const rows = single ? [[0], [1]] : [[0,0], [0,1], [1,0], [1,1]];
+  $('#lg-table').innerHTML = '<tr><th>A</th>' + (single ? '' : '<th>B</th>') + '<th>Y</th></tr>' + rows.map(r => {
+    const on = r[0] === inA && (single || r[1] === inB);
+    return '<tr' + (on ? ' class="on"' : '') + '><td>' + r[0] + '</td>' + (single ? '' : '<td>' + r[1] + '</td>') + '<td>' + g.f(r[0], r[1]) + '</td></tr>';
+  }).join('');
+}
+$('#lg-a').onclick = () => { inA = 1 - inA; gates(); };
+$('#lg-b').onclick = () => { inB = 1 - inB; gates(); };
+
+/* ================= earning sections, contact ================= */
+function outLink(href, text) {
+  const a = el('a', 'btn', text);
+  a.href = href;
+  a.target = '_blank';
+  a.rel = 'noopener';
+  return a;
+}
+(CONFIG.notes || []).filter(n => n && n.title).forEach(n => {
+  const box = el('div', 'item');
+  box.appendChild(el('b', '', n.title));
+  if (n.desc) box.appendChild(el('span', '', n.desc));
+  if (n.price) box.appendChild(el('span', 'price', n.price));
+  const href = n.link || (CONFIG.whatsapp ? 'https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent('Hi, I want to buy: ' + n.title) : '');
+  if (href) box.appendChild(outLink(href, n.link ? 'Buy now' : 'Buy on WhatsApp'));
+  $('#notes-list').appendChild(box);
+  $('#notes-box').hidden = false;
+});
+(CONFIG.affiliates || []).filter(a => a && a.title && a.url).forEach(a => {
+  const box = el('div', 'item');
+  box.appendChild(el('b', '', a.title));
+  if (a.desc) box.appendChild(el('span', '', a.desc));
+  const link = outLink(a.url, 'View product');
+  link.rel = 'sponsored noopener';
+  box.appendChild(link);
+  $('#aff-list').appendChild(box);
+  $('#aff-box').hidden = false;
+});
+if (CONFIG.upiId) {
+  const id = CONFIG.upiId.trim();
+  const payee = encodeURIComponent(CONFIG.ownerName || CONFIG.siteName);
+  $('#upi-box').hidden = false;
+  $('#upi-id').textContent = id;
+  [20, 50, 100].forEach(amount => {
+    const a = el('a', 'btn', '₹' + amount);
+    a.href = 'upi://pay?pa=' + id + '&pn=' + payee + '&am=' + amount + '&cu=INR';
+    $('#upi-amounts').appendChild(a);
+  });
+  $('#upi-copy').onclick = () => copyText(id, 'UPI ID copied');
+  if (CONFIG.upiQrImage) { $('#upi-qr').src = CONFIG.upiQrImage; $('#upi-qr').hidden = false; }
+}
+if (CONFIG.ownerName) $('#about-owner').textContent = 'Made by ' + CONFIG.ownerName + '.';
+if (CONFIG.email) $('#contact-links').appendChild(outLink('mailto:' + CONFIG.email, 'Email us'));
+if (CONFIG.whatsapp) $('#contact-links').appendChild(outLink('https://wa.me/' + CONFIG.whatsapp, 'Message on WhatsApp'));
+if (!CONFIG.email && !CONFIG.whatsapp) $('#contact-links').appendChild(el('p', 'lead', 'Contact details will be added here soon.'));
+
+/* ================= header buttons ================= */
+const themeBtn = $('#theme-btn');
+const themeLabel = () => { themeBtn.textContent = document.documentElement.getAttribute('data-theme') === 'dark' ? 'Light' : 'Dark'; };
+themeBtn.onclick = () => {
+  const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', next);
+  try { localStorage.setItem('stk_theme', next); } catch (e) {}
+  themeLabel();
+};
+$('#share-btn').onclick = () => {
+  const data = { title: CONFIG.siteName, text: 'Free study and electronics tools', url: location.href };
+  if (navigator.share) navigator.share(data).catch(e => { if (e.name !== 'AbortError') copyText(location.href, 'Link copied'); });
+  else copyText(location.href, 'Link copied');
+};
+
+/* ================= start ================= */
+const LIVE = { sgpa: sgpa, cgpa: cgpa, percent: percent, attend: attend, age: age, words: words, ohm: ohm, combine: combine,
+  capcode: capcode, led: led, timer555: timer555, rc: rc, numbers: numbers, truth: truth, gates: gates };
+Object.keys(LIVE).forEach(id => {
+  $('#v-' + id).addEventListener('input', LIVE[id]);
+  $('#v-' + id).addEventListener('change', LIVE[id]);
+});
+$('#ag-on').value = todayStr();
+$$('.site-name').forEach(e => { e.textContent = CONFIG.siteName; });
+$('#year').textContent = new Date().getFullYear();
+$('#tool-count').textContent = TOOLS.length;
+themeLabel();
+buildBands();
+Object.keys(LIVE).forEach(id => LIVE[id]());
+renderExams();
+renderTodos();
+renderList();
+route();
+})();
+</script>
+</body>
+</html>
